@@ -100,17 +100,4 @@ Each layer only talks to the one below it: **menus -> services -> DAOs -> MySQL*
 - **One grade scale** (`GradeScale`) for entering grades, changing grades, pass/fail and GPA. C (55%) or better passes. GPA is weighted by course credits.
 - **Security:** salted PBKDF2 password hashing, 5 failed logins lock the account for 30 minutes (stored in the database), hidden password input where the terminal supports it, and reset codes that are hashed, expire after 10 minutes and allow 5 tries.
 - **Cancel anywhere:** typing `cancel` at a prompt throws a `CancelledException` that takes you back to the menu. Nothing is saved, because each action only saves at the end.
-
-## Bugs fixed from the original version
-
-| Old behaviour | Now |
-|---|---|
-| Password reset always failed: the password was hashed before the strength check | Hashed once, after validation |
-| Two login accounts per student (one by name, one by ID) | One account; the username is the student ID |
-| Two grade scales; changing a grade to "A+" marked the student as failed | One scale everywhere; letter and pass/fail always follow the percentage |
-| Grading pulled waitlisted students into the course mid-grading, so they were graded in a session they had just joined | Graded students free their seats, and the waiting students move up only after all the grades are saved |
-| Admin edits weren't saved | Saved to the database immediately |
-| Waitlists were stored twice (`courses.dat` and per-course files), so the copies drifted apart | Stored once, in MySQL |
-| Priority queue "positions" weren't the real order | Positions come from the actual queue order |
-| Several `new Scanner(System.in)` calls swallowed input | One shared Scanner |
-| Gmail app password and default admin password were hard-coded | Moved to `config.properties`; the first admin is created on first run |
+perties`; the first admin is created on first run |
