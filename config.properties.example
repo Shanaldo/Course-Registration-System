@@ -1,9 +1,10 @@
 # copy this file to config.properties and fill it in (it is not uploaded to GitHub)
 
 # --- MySQL ---
-db.url=jdbc:mysql://localhost:3306/course_registration
+db.url=jdbc:mysql://localhost:3307/course_registration?useSSL=false&allowPublicKeyRetrieval=true
+# (USBWebserver uses port 3307 and password usbw, XAMPP uses 3306 with no password)
 db.user=root
-db.password=your_mysql_password
+db.password=usbw
 
 # optional: program that starts MySQL (default: USBWebserver folder in the project)
 # mysql.startExe=USBWebserver v8.6/usbwebserver.exe
