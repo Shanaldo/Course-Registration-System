@@ -1,0 +1,17 @@
+# copy this file to config.properties and fill it in (it is not uploaded to GitHub)
+
+# --- MySQL ---
+db.url=jdbc:mysql://localhost:3306/course_registration
+db.user=root
+db.password=your_mysql_password
+
+# optional: program that starts MySQL (default: USBWebserver folder in the project)
+# mysql.startExe=USBWebserver v8.6/usbwebserver.exe
+
+# --- Email for password-reset codes (Gmail + App Password) ---
+# with mail.enabled=false the code is printed in the terminal instead
+mail.enabled=false
+mail.from=your_address@gmail.com
+mail.appPassword=xxxx xxxx xxxx xxxx
+mail.smtp.host=smtp.gmail.com
+mail.smtp.port=587

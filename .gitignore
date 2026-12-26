@@ -1,0 +1,32 @@
+# secrets - never commit
+config.properties
+
+# build output
+out/
+bin/
+*.class
+
+# data files
+*.dat
+grades.csv
+*_grading.csv
+
+# IDE
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+
+# local web server (large program files, not project code)
+USBWebserver*/
+
+# windows and mac junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# logs, zips and temp files
+*.log
+*.zip
+*.tmp
